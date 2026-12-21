@@ -1,0 +1,17 @@
+<div th:fragment="menu-listado" id="menu-listado">
+    <div id="contenedor-menu-listado">
+        <details name="repuestos" th:each="cat : ${categorias}" class="acordeon-item">
+            <summary th:text="${cat.nombre}">Nombre categoría</summary>
+            <ul>
+                <li th:each="prod : ${cat.productos}" th:text="${prod.nombre}" th:data-id="${prod.idProducto}"
+                    class="item-producto">
+                    Nombre de la pieza
+                </li>
+
+                <li th:if="${#lists.isEmpty(cat.productos)}">
+                    Sin repuestos disponibles
+                </li>
+            </ul>
+        </details>
+    </div>
+</div>

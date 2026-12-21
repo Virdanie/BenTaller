@@ -1,0 +1,21 @@
+<div th:fragment="listado-piezas" id="listado-piezas">
+    <div th:each="p : ${piezas}" class="caja-pieza">
+
+        <div class="foto-pieza">
+            <img th:src="${p.foto != null ? p.foto : '/images/piezas/placeholder-pieza.png'}" alt="Foto repuesto" />
+        </div>
+
+        <div class="info-pieza">
+            <span class="marca-pieza" th:text="${p.marca}">Marca</span>
+            <h3 class="referencia-pieza" th:text="${p.referencia}">Referencia</h3>
+        </div>
+
+        <div class="desc-pieza">
+            <p class="descripcion-pieza" th:text="${p.descripcion}">Aquí va la descripción del producto</p>
+
+        </div>
+
+        <div class="precio-pieza" th:text="${#numbers.formatDecimal(p.precio, 1, 2)} + ' €'"></div>
+    </div>
+
+</div>

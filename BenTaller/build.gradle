@@ -1,0 +1,51 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.bentaller'
+version = '0.0.1-SNAPSHOT'
+description = 'Proyecto fin de curso Ilerna 2026'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6' //para que Thymeleaf pueda manejar etiquetas de seguridad(mostrar nombres de usuario y eso)
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	//para no tener que reiniciar el servidor cada vez que realice un cambio
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	//para trabajar con bases de datos
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	//para Spring Security
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+bootJar {
+    archiveFileName = 'BenTaller.jar' // Nombre personalizado para el archivo
+}
+
+springBoot {
+    mainClass = 'com.bentaller.BenTallerApplication'
+}

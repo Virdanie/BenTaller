@@ -1,0 +1,28 @@
+<div th:fragment="listado-manuales" id="listado-manuales">
+    <div class="contenido-manuales">
+        <h3>Lista de manuales</h3>
+        <ul class="listado-pdfs">
+            <li th:each="manual : ${manuales}" th:data-archivo="${manual.nombreArchivo}" th:data-id="${manual.idManual}"
+                class="item-manual">
+                <span th:text="${manual.titulo}">Nombre del manual</span>
+            </li>
+        </ul>
+        <input type="hidden" id="id-manual-seleccionado">
+    </div>
+    <div id="visor-pdf">
+        <embed src="" type="application/pdf">
+    </div>
+    <div id="contenido-anotaciones">
+        <button id="boton-cerrar-pdf" class="boton-cerrar-pdf">Volver a la lista</button>
+        <h3>Anotaciones</h3>
+        <div id="formulario-anotaciones">
+            <textarea id="texto-anotaciones" placeholder="Comenta aquí" rows="7"></textarea>
+            <button type="button" id="boton-guardar-anotaciones" class="boton-guardar-anotaciones">Guardar</button>
+        </div>
+        </br>
+        <div id="lista-anotaciones">
+            <p>No hay anotaciones para este manual</p>
+        </div>
+    </div>
+
+</div>

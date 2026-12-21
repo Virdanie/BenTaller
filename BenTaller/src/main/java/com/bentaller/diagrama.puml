@@ -1,0 +1,64 @@
+@startuml
+skinparam ClassBackgroundColor #F9F9F9
+skinparam ClassBorderColor #53943A
+skinparam ClassHeaderBackgroundColor #53943A
+skinparam ClassHeaderFontColor White
+
+package "Modelo de Datos (Entidades)" {
+    class Usuario {
+        - Integer idUsuario
+        - String nombre
+        - String pass
+        - String rol
+    }
+    class Vehiculo {
+        - Integer idVehiculo
+        - String matricula
+        - String modelo
+        - String color
+        - String tlfContacto
+        - String otros
+    }
+    class Seguimiento {
+        - Integer idSeguimiento
+        - String entrada
+        - String texto
+        - LocalDateTime fecha
+    }
+    class Pieza {
+        - Integer idPieza
+        - String referencia
+        - String marca
+        - Double precio
+        - String descripcion
+        - String foto
+    }
+    class Producto {
+        - Integer idProducto
+        - String nombre
+    }
+    class Categoria {
+        - Integer idCategoria
+        - String nombre
+    }
+    class Manual {
+        - Integer idManual
+        - String titulo
+        - String nombreArchivo
+    }
+    class Anotacion {
+        - Integer idAnotaciones
+        - String texto
+        - LocalDateTime fecha
+    }
+}
+
+' Relaciones Lógicas
+Vehiculo "1" *-- "0..*" Seguimiento : historial
+Usuario "1" -- "0..*" Seguimiento : registra
+Vehiculo "1" -- "0..*" Pieza : montada_en
+Producto "1" -- "0..*" Pieza : es_tipo
+Categoria "1" -- "0..*" Producto : agrupa
+Manual "1" -- "0..*" Anotacion : contiene
+Usuario "1" -- "0..*" Anotacion : escribe
+@enduml

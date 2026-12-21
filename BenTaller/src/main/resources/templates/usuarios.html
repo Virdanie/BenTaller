@@ -1,0 +1,26 @@
+<div th:fragment="menu-usuarios" id="menu-usuarios">
+    <h2>Lista de usuarios</h2>
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Nombre de usuario</th>
+                <th>Rol</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="u : ${usuarios}" class="fila-usuarios" th:data-id="${u.idUsuario}">
+                <td th:text="${u.nombre}">Nombre</td>
+                <td th:text="${u.rol}">Rol</td>
+                <td sec:authorize="hasRole('ROLE_ADMIN')">
+                    <!-- Realmente sólo va a llegar a esta página si es admin, no es estrictamente necesario comprobar aquí -->
+                    <button type="button" class="boton-borrar-usuario" th:data-id="${u.idUsuario}">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button type="button" id="boton-usuario-nuevo" class="boton-guardar">Añadir nuevo usuario</button>
+
+    <div th:replace="~{modalRegistro :: modal-registro}"></div>
+</div>

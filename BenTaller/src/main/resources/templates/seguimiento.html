@@ -1,0 +1,45 @@
+<div th:fragment="menu-seguimiento" id="menu-seguimiento">
+    <h2>Seguimiento de vehículos</h2>
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Matrícula</th>
+                <th>Modelo</th>
+                <th>Color</th>
+                <th>Tlf. contacto</th>
+                <th>Otros</th>
+                <th sec:authorize="hasRole('ADMIN')"></th> <!-- la columna de los botones sólo debe aparecer para el admin -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="v : ${vehiculos}" class="fila-vehiculo" th:data-id="${v.idVehiculo}">
+                <td th:text="${v.matricula}">5605 CVL</td>
+                <td th:text="${v.modelo}">Seat León</td>
+                <td th:text="${v.color}">Rojo</td>
+                <td th:text="${v.tlfContacto}">111222333</td>
+                <td th:text="${v.otros}">Código motor: ARL</td>
+                <td sec:authorize="hasRole('ROLE_ADMIN')">  <!-- que sólo aparezca si es admin -->
+                    <button type="button" class="boton-borrar-vehiculo" th:data-id="${v.idVehiculo}">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button type="button" id="boton-vehiculo-nuevo" class="boton-guardar">Añadir vehículo: </button>
+    <div th:replace="~{modalVehiculoNuevo :: modal-vehiculo-nuevo}"></div>
+
+    <div id="entrada-seguimiento">
+        <h3 id="titulo-seguimiento-vehiculo">Seguimiento del vehículo asd</h3>
+
+        <form id="form-seguimiento">
+            <input type="text" id="titulo-seguimiento" placeholder="Título de la entrada">
+            <textarea id="texto-seguimiento" placeholder="Escribe aquí los detalles..." rows="5"></textarea>
+            <button type="button" id="boton-guardar-seguimiento" class="boton-guardar-seguimiento">Guardar
+                entrada</button>
+        </form>
+
+        <div id="lista-entradas-seguimiento"></div>
+    </div>
+
+    <input type="hidden" id="vehiculo-seleccionado">
+</div>

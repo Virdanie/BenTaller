@@ -1,0 +1,17 @@
+<div th:fragment="modal-vehiculo-nuevo" id="modalVehiculoNuevo" class="modal-oculto">
+    <div class="modal-contenido">
+        <h3>Nuevo vehículo</h3>
+        <form id="form-vehiculo-nuevo">
+            <input type="text" name="matricula" placeholder="Matrícula: " required>
+            <input type="text" name="modelo" placeholder="Modelo: " required>
+            <input type="text" name="color" placeholder="Color: ">
+            <input type="text" name="tlfContacto" placeholder="Tlf. contacto: " required>
+            <input type="text" name="otros" placeholder="Otros: ">
+
+            <div class="modal-botones">
+                <button type="submit" class="boton-submit">Guardar vehículo</button>
+                <button type="button" class="boton-cancelar">Volver</button>
+            </div>
+        </form>
+    </div>
+</div>

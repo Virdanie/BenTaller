@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="cabecera">
+        <div id="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="Logo">
+            </a>
+        </div>
+        <div id="descripcion">
+            <span id="texto-descripcion"></span>
+        </div>
+        <div id="login">
+            <div th:replace="~{login :: menu-login}"></div>
+        </div>
+    </div>
+
+
+    <div class="cuerpo">
+
+        <div id="cuerpo-listado">
+            <div th:replace="~{listado :: menu-listado}"></div>
+        </div>
+
+        <div id="contenido">
+            <div th:replace="~{inicio :: menu-inicio}"></div>
+        </div>
+
+    </div>
+
+    <div th:replace="~{modalPiezas :: modal-piezas}"></div>
+
+
+    <script th:src="@{/js/jquery-3.7.1.min.js}"></script>
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/manual.js}"></script>
+    <script th:src="@{/js/seguimiento.js}"></script>
+    <script th:src="@{/js/modalPiezas.js}"></script>
+    <script th:src="@{/js/modalRegistro.js}"></script>
+    <script th:src="@{/js/modalVehiculoNuevo.js}"></script>
+    <script th:src="@{/js/usuarios.js}"></script>
+    <script th:src="@{/js/login.js}"></script>
+
+</body>
+
+</html>

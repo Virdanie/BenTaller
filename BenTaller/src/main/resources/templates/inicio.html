@@ -1,0 +1,7 @@
+<div th:fragment="menu-inicio" id="menu-inicio">
+    <button type="button" id="boton-piezas" class="boton-inicio">Buscar piezas</button>
+    <button type="button" id="boton-seguimiento" class="boton-inicio">Seguimiento vehículos</button>
+    <button type="button" id="boton-manuales" class="boton-inicio">Manuales</button>
+    <button type="button" id="boton-usuarios" class="boton-inicio"
+        sec:authorize="hasRole('ROLE_ADMIN')">Usuarios</button>
+</div>

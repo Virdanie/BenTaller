@@ -1,0 +1,27 @@
+<div th:fragment="menu-login" id="menu-login">
+    <div th:if="${#authorization.expression('isAnonymous()')}">
+        <form th:action="@{/login}" method="post">
+            <div class="login-campos">
+                <input type="text" id="fusuario" name="username" placeholder="Usuario: "> <!-- Spring Security busca por defecto los names "username" y "password, así que se dejan así" -->
+                <input type="password" id="fpass" name="password" placeholder="Contraseña: ">
+            </div>
+            <div class="login-boton">
+                <input type="submit" value="Iniciar sesión">
+            </div>
+        </form>
+        
+            <a href="javascript:void(0)" id="nueva-cuenta">¿No tienes cuenta? Regístrate aquí</a>
+            <div th:replace="~{modalRegistro :: modal-registro}"></div>
+    </div>
+
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        <p>Hola, <strong><span th:text="${#authentication.name} + '!'">Usuario</span></strong></p>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form> 
+        <input type="hidden" id="nombre-usuario" th:value="${#authentication.name != 'anonymousUser' ? #authentication.name : 'Anónimo'}">
+        <input type="hidden" id="es-admin" th:value="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+    </div>
+    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+    </div>
+</div>

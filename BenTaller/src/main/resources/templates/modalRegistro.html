@@ -1,0 +1,18 @@
+<div th:fragment="modal-registro" id="modalRegistro" class="modal-oculto">
+    <div class="modal-contenido">
+        <h3>Crear nuevo usuario</h3>
+        <form th:object="${usuario}" method="post">
+            <div class="login-campos">
+                <label>Nombre de usuario:</label>
+                <input type="text" th:field="*{nombre}" required placeholder="Usuario: ">
+                <label>Contraseña:</label>
+                <input type="password" th:field="*{pass}" required placeholder="Contraseña: ">
+            </div>
+            </br>
+            <div class="botones-registro">
+                <button type="submit" class="boton-submit">Registrarse</button>
+                <a th:href="@{/}" class="boton-cancelar">Volver</a>
+            </div>
+        </form>
+    </div>
+</div>
